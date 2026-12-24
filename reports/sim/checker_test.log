@@ -1,0 +1,6 @@
+iverilog -g2012 -s tb_fp_dot2 -Ptb_fp_dot2.LATENCY=1 -Ptb_fp_dot2.PRENORM=0 -Ptb_fp_dot2.EXTRA_BITS=0 -o build/negative rtl/fp_dot2.v tb/tb_fp_dot2.sv
+sed '1s/27800000/27800001/' tb/known.vec > build/corrupt.vec
+if vvp build/negative +VECTORS=build/corrupt.vec +EXPECT=30 > build/negative.log 2>&1; then exit 1; fi
+grep 'line 1 .*expected=27800001 got=27800000' build/negative.log
+FATAL: tb/tb_fp_dot2.sv:96: Cycle 11 line 1 fmt=0 abcd=0001000100000000 expected=27800001 got=27800000
+PASS intentional one-bit error detected

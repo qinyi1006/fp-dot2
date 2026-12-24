@@ -1,0 +1,15 @@
+OpenSTA 2.0.17
+Period 10 ns, IO delay 0, input slew 50 ps, load 5 fF, no parasitics
+case                       slack_ns  period_minus_slack_ns
+abc_s1_pre0_extra0           2.6165           7.3835
+abc_s1_pre1_extra0           2.7171           7.2829
+abc_s2_pre0_extra0           6.0194           3.9806
+abc_s2_pre1_extra0           5.7448           4.2552
+abc_s3_pre0_extra0           6.5666           3.4334
+abc_s3_pre1_extra0           6.5960           3.4040
+fa_s1_pre0_extra0            3.2623           6.7377
+fa_s1_pre1_extra0            3.1951           6.8049
+fa_s2_pre0_extra0            6.0386           3.9614
+fa_s2_pre1_extra0            5.9002           4.0998
+fa_s3_pre0_extra0            6.4022           3.5978
+fa_s3_pre1_extra0            6.9236           3.0764

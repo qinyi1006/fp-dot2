@@ -1,0 +1,18 @@
+read_verilog rtl.v
+chparam -set STAGES 1 -set PRENORM 0 -set EXTRA_BITS 0 fp_dot2
+hierarchy -check -top fp_dot2
+synth -flatten -top fp_dot2 -noabc
+# Discard flatten metadata, which would otherwise count as unmapped cells.
+delete t:$scopeinfo
+check -assert
+tee -o generic.json stat -json
+dfflibmap -liberty tech.lib
+abc -liberty tech.lib
+clean
+read_liberty -lib -ignore_miss_func tech.lib
+check -mapped -assert
+stat -liberty tech.lib
+tee -o mapped.json stat -liberty tech.lib -json
+clean -purge
+setundef -zero
+write_verilog -noattr -simple-lhs mapped.v

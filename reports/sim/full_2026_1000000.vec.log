@@ -1,0 +1,16 @@
+seed=2026 random=1000000 full=True known_pass=30
+ 0 known            FP16=     12 BF16=     18 total=      30
+ 1 class_cross      FP16=  20736 BF16=  20736 total=   41472
+ 2 identity         FP16= 262144 BF16= 262144 total=  524288
+ 3 subnormal        FP16=   8184 BF16=   1016 total=    9200
+ 4 exact_cancel     FP16=     64 BF16=     64 total=     128
+ 5 near_cancel      FP16=    128 BF16=    128 total=     256
+ 6 gap              FP16=    474 BF16=   3126 total=    3600
+ 7 bf_boundary      FP16=      0 BF16=    420 total=     420
+ 8 raw_random       FP16= 125000 BF16= 125000 total=  250000
+ 9 biased_random    FP16= 125000 BF16= 125000 total=  250000
+10 cancel_random    FP16= 125000 BF16= 125000 total=  250000
+11 round_random     FP16= 125000 BF16= 125000 total=  250000
+12 jam_bound        FP16= 442152 BF16=      0 total=  442152
+13 tiny_grid        FP16=      0 BF16=  32512 total=   32512
+vectors=2054058

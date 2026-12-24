@@ -1,0 +1,21 @@
+CONFIG stages=1 prenorm=0 extra_bits=0
+FMT=0 count=794 class_cross=128/1296 signed_cross=233/20736
+RESULT fmt=0 +0=18 -0=4 +sub=0 -sub=0 +norm=346 -norm=336 +inf=3 -inf=5 nan=82
+FMT=1 count=949 class_cross=120/1296 signed_cross=224/20736
+RESULT fmt=1 +0=47 -0=20 +sub=66 -sub=24 +norm=322 -norm=240 +inf=118 -inf=44 nan=68
+CATEGORY 0 count=30
+CATEGORY 1 count=153
+CATEGORY 3 count=3
+CATEGORY 4 count=8
+CATEGORY 5 count=15
+CATEGORY 6 count=212
+CATEGORY 7 count=25
+CATEGORY 8 count=294
+CATEGORY 9 count=294
+CATEGORY 10 count=294
+CATEGORY 11 count=294
+CATEGORY 12 count=76
+CATEGORY 13 count=45
+PROTOCOL checked=4 canceled=0 file_longest_burst=13 file_adjacent_fmt_switches=1085
+PASS checked=1743 cycles=1901 latency=1 continuous=0
+tb/tb_fp_dot2.sv:219: $finish called at 19010000 (1ps)

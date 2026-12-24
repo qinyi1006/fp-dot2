@@ -1,0 +1,74 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Startpoint: fmt_bf16 (input port clocked by core)
+Endpoint: _4775_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 v input external delay
+   0.0000    0.0000 v fmt_bf16 (in)
+   0.1876    0.1876 ^ _2211_/ZN (INV_X1)
+   0.0457    0.2333 v _2512_/ZN (NAND2_X1)
+   0.0448    0.2781 ^ _3227_/ZN (OAI211_X1)
+   0.0193    0.2973 v _3228_/ZN (AOI211_X1)
+   0.1618    0.4592 ^ _3229_/ZN (NOR3_X1)
+   0.0654    0.5245 v _3230_/ZN (INV_X1)
+   0.0923    0.6168 v _4668_/CO (FA_X1)
+   0.0499    0.6667 v _2520_/ZN (XNOR2_X1)
+   0.0511    0.7178 ^ _4336_/ZN (OAI221_X1)
+   0.0269    0.7446 v _4337_/ZN (NAND2_X1)
+   0.0489    0.7935 ^ _4340_/ZN (AOI211_X1)
+   0.0255    0.8190 v _4341_/ZN (AOI21_X1)
+   0.0511    0.8700 ^ _4345_/ZN (AOI211_X1)
+   0.0137    0.8838 v _4346_/ZN (INV_X1)
+   0.1111    0.9948 ^ _4637_/S (FA_X1)
+   0.0241    1.0189 v _3190_/ZN (NAND2_X1)
+   0.0644    1.0833 v _3213_/Z (XOR2_X1)
+   0.3209    1.4042 ^ _3214_/ZN (NOR2_X1)
+   0.5454    1.9497 v _3218_/ZN (AOI21_X1)
+   0.1042    2.0539 v _3367_/ZN (AND2_X1)
+   0.4034    2.4573 ^ _3368_/Z (XOR2_X1)
+   0.0653    2.5226 ^ _3637_/Z (MUX2_X1)
+   0.0305    2.5531 v _3642_/ZN (OAI211_X1)
+   0.0977    2.6508 ^ _3680_/ZN (AOI221_X1)
+   0.0352    2.6860 v _3681_/ZN (NAND4_X1)
+   0.0973    2.7833 ^ _3683_/ZN (OAI33_X1)
+   0.1037    2.8870 ^ _3767_/ZN (AND4_X1)
+   0.0403    2.9273 v _3774_/ZN (NAND4_X1)
+   0.0390    2.9663 ^ _3780_/ZN (AOI21_X1)
+   0.0346    3.0009 v _3791_/ZN (OAI211_X1)
+   0.0441    3.0450 ^ _3797_/ZN (AOI211_X1)
+   0.0315    3.0766 v _3799_/ZN (AOI221_X1)
+   0.0631    3.1396 ^ _3802_/ZN (OAI22_X1)
+   0.0363    3.1760 v _3815_/ZN (AOI22_X1)
+   0.0608    3.2367 ^ _3829_/ZN (OAI221_X1)
+   0.0300    3.2667 v _3843_/ZN (AOI221_X1)
+   0.0466    3.3133 ^ _3847_/ZN (OAI211_X1)
+   0.0407    3.3540 v _3859_/ZN (NAND4_X1)
+   0.5652    3.9192 ^ _3865_/ZN (AOI211_X1)
+   0.0629    3.9820 v _3868_/ZN (OAI221_X1)
+   0.0764    4.0584 v _3869_/Z (XOR2_X1)
+   0.0000    4.0584 v _4775_/D (DFF_X1)
+             4.0584   data arrival time
+
+  10.0000   10.0000   clock core (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+   0.0000   10.0000   clock reconvergence pessimism
+            10.0000 ^ _4775_/CK (DFF_X1)
+  -0.0414    9.9586   library setup time
+             9.9586   data required time
+-------------------------------------------------------------
+             9.9586   data required time
+            -4.0584   data arrival time
+-------------------------------------------------------------
+             5.9002   slack (MET)
+
+

@@ -1,0 +1,25 @@
+CONFIG stages=2 prenorm=1 extra_bits=0
+FMT=0 count=1233894 class_cross=1296/1296 signed_cross=20736/20736
+RESULT fmt=0 +0=17375 -0=880 +sub=0 -sub=0 +norm=587112 -norm=585986 +inf=829 -inf=831 nan=40881
+FMT=1 count=820164 class_cross=1296/1296 signed_cross=20736/20736
+RESULT fmt=1 +0=30253 -0=13586 +sub=44691 -sub=12240 +norm=320596 -norm=319544 +inf=29737 -inf=28821 nan=20696
+CATEGORY 0 count=30
+CATEGORY 1 count=41472
+CATEGORY 2 count=524288
+CATEGORY 3 count=9200
+CATEGORY 4 count=128
+CATEGORY 5 count=256
+CATEGORY 6 count=3600
+CATEGORY 7 count=420
+CATEGORY 8 count=250000
+CATEGORY 9 count=250000
+CATEGORY 10 count=250000
+CATEGORY 11 count=250000
+CATEGORY 12 count=442152
+CATEGORY 13 count=32512
+PROTOCOL checked=4 canceled=1 file_longest_burst=2054058 file_adjacent_fmt_switches=1000005
+PASS checked=2054058 cycles=2054073 latency=2 continuous=1
+- tb/tb_fp_dot2.sv:219: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01
+- Verilator: $finish at 21ms; walltime 29.171 s; speed 1.397 ms/s
+- Verilator: cpu 14.708 s on 1 threads; alloced 17 MB

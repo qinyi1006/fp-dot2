@@ -1,0 +1,12 @@
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+RTL fp_dot2.v SHA256 c58e3134857cc4baf0420dca8846cc31ee681b50ba37434a325ba0f9fb8c569c
+Nangate45 typical 1.1V 25C SHA256 8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1
+Generic counts before FA extraction and ABC. FA_X1 included in comb_cells.
+Mapped areas in um^2, no timing constraints.
+mode STAGES PRENORM EXTRA_BITS generic mapped comb_cells  DFF FA_X1   comb_area    seq_area   total_area
+ abc      1       0          0    3614   2898       2865   33     0    3418.632     149.226     3567.858
+ abc      1       1          0    3995   3292       3259   33     0    3755.654     149.226     3904.880
+ abc      2       0          0    3669   3147       3060   87     0    3559.612     393.414     3953.026
+ abc      2       1          0    4041   3246       3168   78     0    3647.658     352.716     4000.374
+ abc      3       0          0    3720   3207       3052  155     0    3518.914     700.910     4219.824
+ abc      3       1          0    4092   3370       3222  148     0    3673.460     669.256     4342.716

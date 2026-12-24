@@ -1,0 +1,20 @@
+iverilog -g2001 -Wall -s fp_dot2 -t null rtl/fp_dot2.v
+for s in 1 2 3; do for p in 0 1; do verilator --lint-only -Wall -Wno-DECLFILENAME -GSTAGES=$s -GPRENORM=$p rtl/fp_dot2.v; done; done
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.027 MB sources in 5 modules, into 0.084 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.301 s (elab=0.017, cvt=0.189, bld=0.000); cpu 0.096 s on 1 threads; alloced 9.891 MB
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.027 MB sources in 5 modules, into 0.099 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.282 s (elab=0.058, cvt=0.128, bld=0.000); cpu 0.094 s on 1 threads; alloced 10.105 MB
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.027 MB sources in 5 modules, into 0.092 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.054 s (elab=0.004, cvt=0.023, bld=0.000); cpu 0.054 s on 1 threads; alloced 9.922 MB
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.027 MB sources in 5 modules, into 0.106 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.081 s (elab=0.005, cvt=0.063, bld=0.000); cpu 0.049 s on 1 threads; alloced 10.223 MB
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.027 MB sources in 5 modules, into 0.098 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.223 s (elab=0.032, cvt=0.095, bld=0.000); cpu 0.085 s on 1 threads; alloced 9.926 MB
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1+b2)
+- Verilator: Built from 0.027 MB sources in 5 modules, into 0.112 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.094 s (elab=0.003, cvt=0.071, bld=0.000); cpu 0.031 s on 1 threads; alloced 10.227 MB

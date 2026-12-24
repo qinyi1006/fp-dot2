@@ -1,0 +1,1433 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Executing script file `run.ys' --
+
+1. Executing Verilog-2005 frontend: rtl.v
+Parsing Verilog input from `rtl.v' to AST representation.
+Generating RTLIL representation for module `\fp_dot2'.
+Generating RTLIL representation for module `\dot2_cut'.
+Generating RTLIL representation for module `\dot2_decode'.
+Generating RTLIL representation for module `\dot2_shr_jam'.
+Successfully finished Verilog frontend.
+Parameter \STAGES = 1
+Parameter \PRENORM = 0
+Parameter \EXTRA_BITS = 0
+
+2. Executing AST frontend in derive mode using pre-parsed AST for module `\fp_dot2'.
+Parameter \STAGES = 1
+Parameter \PRENORM = 0
+Parameter \EXTRA_BITS = 0
+Generating RTLIL representation for module `$paramod$6a7376f4c548d6451696d5ec7f1d9f29cf3c422c\fp_dot2'.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \fp_dot2
+Used module:     \dot2_decode
+Used module:     \dot2_cut
+Used module:     \dot2_shr_jam
+Parameter 1 (\PRENORM) = 0
+
+3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\dot2_decode'.
+Parameter 1 (\PRENORM) = 0
+Generating RTLIL representation for module `$paramod\dot2_decode\PRENORM=s32'00000000000000000000000000000000'.
+Parameter 1 (\PRENORM) = 0
+Found cached RTLIL representation for module `$paramod\dot2_decode\PRENORM=s32'00000000000000000000000000000000'.
+Parameter 1 (\PRENORM) = 0
+Found cached RTLIL representation for module `$paramod\dot2_decode\PRENORM=s32'00000000000000000000000000000000'.
+Parameter 1 (\PRENORM) = 0
+Found cached RTLIL representation for module `$paramod\dot2_decode\PRENORM=s32'00000000000000000000000000000000'.
+Parameter 1 (\WIDTH) = 67
+Parameter 2 (\ENABLE) = 1'0
+
+3.3. Executing AST frontend in derive mode using pre-parsed AST for module `\dot2_cut'.
+Parameter 1 (\WIDTH) = 67
+Parameter 2 (\ENABLE) = 1'0
+Generating RTLIL representation for module `$paramod\dot2_cut\WIDTH=s32'00000000000000000000000001000011\ENABLE=1'0'.
+Parameter 1 (\WIDTH) = 38
+Parameter 2 (\SW) = 9
+
+3.4. Executing AST frontend in derive mode using pre-parsed AST for module `\dot2_shr_jam'.
+Parameter 1 (\WIDTH) = 38
+Parameter 2 (\SW) = 9
+Generating RTLIL representation for module `$paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam'.
+Parameter 1 (\WIDTH) = 53
+Parameter 2 (\ENABLE) = 1'0
+
+3.5. Executing AST frontend in derive mode using pre-parsed AST for module `\dot2_cut'.
+Parameter 1 (\WIDTH) = 53
+Parameter 2 (\ENABLE) = 1'0
+Generating RTLIL representation for module `$paramod\dot2_cut\WIDTH=s32'00000000000000000000000000110101\ENABLE=1'0'.
+Parameter 1 (\WIDTH) = 64
+Parameter 2 (\SW) = 10
+Parameter 3 (\OUT) = 25
+
+3.6. Executing AST frontend in derive mode using pre-parsed AST for module `\dot2_shr_jam'.
+Parameter 1 (\WIDTH) = 64
+Parameter 2 (\SW) = 10
+Parameter 3 (\OUT) = 25
+Generating RTLIL representation for module `$paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam'.
+
+3.7. Analyzing design hierarchy..
+Top module:  \fp_dot2
+Used module:     $paramod\dot2_decode\PRENORM=s32'00000000000000000000000000000000
+Used module:     $paramod\dot2_cut\WIDTH=s32'00000000000000000000000001000011\ENABLE=1'0
+Used module:     $paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam
+Used module:     $paramod\dot2_cut\WIDTH=s32'00000000000000000000000000110101\ENABLE=1'0
+Used module:     $paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam
+
+3.8. Analyzing design hierarchy..
+Top module:  \fp_dot2
+Used module:     $paramod\dot2_decode\PRENORM=s32'00000000000000000000000000000000
+Used module:     $paramod\dot2_cut\WIDTH=s32'00000000000000000000000001000011\ENABLE=1'0
+Used module:     $paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam
+Used module:     $paramod\dot2_cut\WIDTH=s32'00000000000000000000000000110101\ENABLE=1'0
+Used module:     $paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam
+Removing unused module `\dot2_shr_jam'.
+Removing unused module `\dot2_decode'.
+Removing unused module `\dot2_cut'.
+Removed 3 unused modules.
+Mapping positional arguments of cell fp_dot2.u_a ($paramod\dot2_decode\PRENORM=s32'00000000000000000000000000000000).
+Mapping positional arguments of cell fp_dot2.u_b ($paramod\dot2_decode\PRENORM=s32'00000000000000000000000000000000).
+Mapping positional arguments of cell fp_dot2.u_c ($paramod\dot2_decode\PRENORM=s32'00000000000000000000000000000000).
+Mapping positional arguments of cell fp_dot2.u_d ($paramod\dot2_decode\PRENORM=s32'00000000000000000000000000000000).
+Mapping positional arguments of cell fp_dot2.u_cut1 ($paramod\dot2_cut\WIDTH=s32'00000000000000000000000001000011\ENABLE=1'0).
+Mapping positional arguments of cell fp_dot2.u_align ($paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam).
+Mapping positional arguments of cell fp_dot2.u_cut2 ($paramod\dot2_cut\WIDTH=s32'00000000000000000000000000110101\ENABLE=1'0).
+Mapping positional arguments of cell fp_dot2.u_pack ($paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam).
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \fp_dot2
+Used module:     $paramod\dot2_decode\PRENORM=s32'00000000000000000000000000000000
+Used module:     $paramod\dot2_cut\WIDTH=s32'00000000000000000000000001000011\ENABLE=1'0
+Used module:     $paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam
+Used module:     $paramod\dot2_cut\WIDTH=s32'00000000000000000000000000110101\ENABLE=1'0
+Used module:     $paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \fp_dot2
+Used module:     $paramod\dot2_decode\PRENORM=s32'00000000000000000000000000000000
+Used module:     $paramod\dot2_cut\WIDTH=s32'00000000000000000000000001000011\ENABLE=1'0
+Used module:     $paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam
+Used module:     $paramod\dot2_cut\WIDTH=s32'00000000000000000000000000110101\ENABLE=1'0
+Used module:     $paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam
+Removed 0 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl.v:29$98 in module fp_dot2.
+Marked 39 switch rules as full_case in process $proc$rtl.v:90$146 in module fp_dot2.
+Marked 4 switch rules as full_case in process $proc$rtl.v:106$157 in module fp_dot2.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 18 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~44 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\dot2_cut\WIDTH=s32'00000000000000000000000001000011\ENABLE=1'0.$proc$rtl.v:125$176'.
+Creating decoders for process `$paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam.$proc$rtl.v:0$197'.
+Creating decoders for process `$paramod\dot2_cut\WIDTH=s32'00000000000000000000000000110101\ENABLE=1'0.$proc$rtl.v:125$193'.
+Creating decoders for process `$paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam.$proc$rtl.v:0$180'.
+Creating decoders for process `\fp_dot2.$proc$rtl.v:29$98'.
+     1/1: $0\valid[0:0]
+Creating decoders for process `\fp_dot2.$proc$rtl.v:90$146'.
+     1/39: $39\top[5:0]
+     2/39: $38\top[5:0]
+     3/39: $37\top[5:0]
+     4/39: $36\top[5:0]
+     5/39: $35\top[5:0]
+     6/39: $34\top[5:0]
+     7/39: $33\top[5:0]
+     8/39: $32\top[5:0]
+     9/39: $31\top[5:0]
+    10/39: $30\top[5:0]
+    11/39: $29\top[5:0]
+    12/39: $28\top[5:0]
+    13/39: $27\top[5:0]
+    14/39: $26\top[5:0]
+    15/39: $25\top[5:0]
+    16/39: $24\top[5:0]
+    17/39: $23\top[5:0]
+    18/39: $22\top[5:0]
+    19/39: $21\top[5:0]
+    20/39: $20\top[5:0]
+    21/39: $19\top[5:0]
+    22/39: $18\top[5:0]
+    23/39: $17\top[5:0]
+    24/39: $16\top[5:0]
+    25/39: $15\top[5:0]
+    26/39: $14\top[5:0]
+    27/39: $13\top[5:0]
+    28/39: $12\top[5:0]
+    29/39: $11\top[5:0]
+    30/39: $10\top[5:0]
+    31/39: $9\top[5:0]
+    32/39: $8\top[5:0]
+    33/39: $7\top[5:0]
+    34/39: $6\top[5:0]
+    35/39: $5\top[5:0]
+    36/39: $4\top[5:0]
+    37/39: $3\top[5:0]
+    38/39: $2\top[5:0]
+    39/39: $1\top[5:0]
+Creating decoders for process `\fp_dot2.$proc$rtl.v:106$157'.
+     1/1: $0\res[31:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam.\layer[0]' from process `$paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam.$proc$rtl.v:0$197'.
+No latch inferred for signal `$paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam.\layer[1]' from process `$paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam.$proc$rtl.v:0$197'.
+No latch inferred for signal `$paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam.\layer[2]' from process `$paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam.$proc$rtl.v:0$197'.
+No latch inferred for signal `$paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam.\layer[3]' from process `$paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam.$proc$rtl.v:0$197'.
+No latch inferred for signal `$paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam.\layer[4]' from process `$paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam.$proc$rtl.v:0$197'.
+No latch inferred for signal `$paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam.\layer[5]' from process `$paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam.$proc$rtl.v:0$197'.
+No latch inferred for signal `$paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam.\layer[6]' from process `$paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam.$proc$rtl.v:0$197'.
+No latch inferred for signal `$paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam.\layer[0]' from process `$paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam.$proc$rtl.v:0$180'.
+No latch inferred for signal `$paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam.\layer[1]' from process `$paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam.$proc$rtl.v:0$180'.
+No latch inferred for signal `$paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam.\layer[2]' from process `$paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam.$proc$rtl.v:0$180'.
+No latch inferred for signal `$paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam.\layer[3]' from process `$paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam.$proc$rtl.v:0$180'.
+No latch inferred for signal `$paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam.\layer[4]' from process `$paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam.$proc$rtl.v:0$180'.
+No latch inferred for signal `$paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam.\layer[5]' from process `$paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam.$proc$rtl.v:0$180'.
+No latch inferred for signal `$paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam.\layer[6]' from process `$paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam.$proc$rtl.v:0$180'.
+No latch inferred for signal `\fp_dot2.\top' from process `\fp_dot2.$proc$rtl.v:90$146'.
+No latch inferred for signal `\fp_dot2.\k' from process `\fp_dot2.$proc$rtl.v:90$146'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod\dot2_cut\WIDTH=s32'00000000000000000000000001000011\ENABLE=1'0.\q' using process `$paramod\dot2_cut\WIDTH=s32'00000000000000000000000001000011\ENABLE=1'0.$proc$rtl.v:125$176'.
+  created $dff cell `$procdff$341' with positive edge clock.
+Creating register for signal `$paramod\dot2_cut\WIDTH=s32'00000000000000000000000000110101\ENABLE=1'0.\q' using process `$paramod\dot2_cut\WIDTH=s32'00000000000000000000000000110101\ENABLE=1'0.$proc$rtl.v:125$193'.
+  created $dff cell `$procdff$342' with positive edge clock.
+Creating register for signal `\fp_dot2.\valid' using process `\fp_dot2.$proc$rtl.v:29$98'.
+  created $dff cell `$procdff$343' with positive edge clock.
+Creating register for signal `\fp_dot2.\res' using process `\fp_dot2.$proc$rtl.v:106$157'.
+  created $dff cell `$procdff$344' with positive edge clock.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod\dot2_cut\WIDTH=s32'00000000000000000000000001000011\ENABLE=1'0.$proc$rtl.v:125$176'.
+Removing empty process `$paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam.$proc$rtl.v:0$197'.
+Removing empty process `$paramod\dot2_cut\WIDTH=s32'00000000000000000000000000110101\ENABLE=1'0.$proc$rtl.v:125$193'.
+Removing empty process `$paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam.$proc$rtl.v:0$180'.
+Found and cleaned up 1 empty switch in `\fp_dot2.$proc$rtl.v:29$98'.
+Removing empty process `fp_dot2.$proc$rtl.v:29$98'.
+Found and cleaned up 39 empty switches in `\fp_dot2.$proc$rtl.v:90$146'.
+Removing empty process `fp_dot2.$proc$rtl.v:90$146'.
+Found and cleaned up 4 empty switches in `\fp_dot2.$proc$rtl.v:106$157'.
+Removing empty process `fp_dot2.$proc$rtl.v:106$157'.
+Cleaned up 44 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\dot2_cut\WIDTH=s32'00000000000000000000000001000011\ENABLE=1'0.
+Optimizing module $paramod\dot2_decode\PRENORM=s32'00000000000000000000000000000000.
+Optimizing module $paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam.
+Optimizing module $paramod\dot2_cut\WIDTH=s32'00000000000000000000000000110101\ENABLE=1'0.
+Optimizing module $paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam.
+Optimizing module fp_dot2.
+<suppressed ~4 debug messages>
+
+4.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\dot2_cut\WIDTH=s32'00000000000000000000000001000011\ENABLE=1'0.
+Deleting now unused module $paramod\dot2_decode\PRENORM=s32'00000000000000000000000000000000.
+Deleting now unused module $paramod$e1903b010fdfc9762b4a9c58263ada39a227843b\dot2_shr_jam.
+Deleting now unused module $paramod\dot2_cut\WIDTH=s32'00000000000000000000000000110101\ENABLE=1'0.
+Deleting now unused module $paramod$96f80fd71331916f82b9b8de1c7f607cef1113ac\dot2_shr_jam.
+<suppressed ~8 debug messages>
+
+4.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_dot2.
+<suppressed ~2 debug messages>
+
+4.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_dot2..
+Removed 3 unused cells and 184 unused wires.
+<suppressed ~6 debug messages>
+
+4.6. Executing CHECK pass (checking for obvious problems).
+Checking module fp_dot2...
+Found and reported 0 problems.
+
+4.7. Executing OPT pass (performing simple optimizations).
+
+4.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_dot2.
+
+4.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_dot2'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+4.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp_dot2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~45 debug messages>
+
+4.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp_dot2.
+    New input vector for $reduce_or cell $flatten\u_pack.$reduce_or$rtl.v:188$195: \mag2
+    New input vector for $reduce_or cell $flatten\u_align.$reduce_or$rtl.v:188$178: \lo
+  Optimizing cells in module \fp_dot2.
+Performed a total of 2 changes.
+
+4.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_dot2'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+4.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_dot2..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+4.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_dot2.
+
+4.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp_dot2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+4.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp_dot2.
+Performed a total of 0 changes.
+
+4.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_dot2'.
+Removed a total of 0 cells.
+
+4.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_dot2..
+
+4.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_dot2.
+
+4.7.16. Finished OPT passes. (There is nothing left to do.)
+
+4.8. Executing FSM pass (extract and optimize FSM).
+
+4.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+4.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+4.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_dot2..
+
+4.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+4.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+4.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+4.9. Executing OPT pass (performing simple optimizations).
+
+4.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_dot2.
+
+4.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_dot2'.
+Removed a total of 0 cells.
+
+4.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp_dot2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+4.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp_dot2.
+Performed a total of 0 changes.
+
+4.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_dot2'.
+Removed a total of 0 cells.
+
+4.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$344 ($dff) from module fp_dot2 (D = { $procmux$336_Y [31] $procmux$336_Y [22] }, Q = { \res [31] \res [22] }, rval = 2'01).
+Adding SRST signal on $procdff$344 ($dff) from module fp_dot2 (D = $procmux$333_Y [30:23], Q = \res [30:23], rval = 8'11111111).
+Adding SRST signal on $procdff$344 ($dff) from module fp_dot2 (D = \rounded [21:0], Q = \res [21:0], rval = 22'0000000000000000000000).
+Adding SRST signal on $procdff$343 ($dff) from module fp_dot2 (D = \in_valid, Q = \valid, rval = 1'0).
+
+4.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_dot2..
+Removed 2 unused cells and 2 unused wires.
+<suppressed ~3 debug messages>
+
+4.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_dot2.
+
+4.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp_dot2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+4.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp_dot2.
+Performed a total of 0 changes.
+
+4.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_dot2'.
+Removed a total of 0 cells.
+
+4.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_dot2..
+
+4.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_dot2.
+
+4.9.16. Finished OPT passes. (There is nothing left to do.)
+
+4.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 9) from port A of cell fp_dot2.$add$rtl.v:51$120 ($add).
+Removed top 1 bits (of 9) from port B of cell fp_dot2.$add$rtl.v:51$120 ($add).
+Removed top 1 bits (of 9) from port A of cell fp_dot2.$add$rtl.v:52$123 ($add).
+Removed top 1 bits (of 9) from port B of cell fp_dot2.$add$rtl.v:52$123 ($add).
+Removed top 1 bits (of 10) from port A of cell fp_dot2.$sub$rtl.v:65$131 ($sub).
+Removed top 1 bits (of 10) from port B of cell fp_dot2.$sub$rtl.v:65$131 ($sub).
+Removed top 2 bits (of 40) from port A of cell fp_dot2.$xor$rtl.v:74$137 ($xor).
+Removed top 2 bits (of 40) from port A of cell fp_dot2.$add$rtl.v:73$138 ($add).
+Removed top 39 bits (of 40) from port B of cell fp_dot2.$add$rtl.v:73$139 ($add).
+Removed top 1 bits (of 10) from port A of cell fp_dot2.$add$rtl.v:96$147 ($add).
+Removed top 4 bits (of 10) from port B of cell fp_dot2.$add$rtl.v:96$147 ($add).
+Removed top 2 bits (of 10) from port B of cell fp_dot2.$lt$rtl.v:97$148 ($lt).
+Removed top 2 bits (of 10) from port A of cell fp_dot2.$sub$rtl.v:98$149 ($sub).
+Removed top 1 bits (of 10) from port B of cell fp_dot2.$sub$rtl.v:98$149 ($sub).
+Removed top 2 bits (of 10) from port B of cell fp_dot2.$sub$rtl.v:99$151 ($sub).
+Removed top 9 bits (of 10) from port B of cell fp_dot2.$add$rtl.v:99$152 ($add).
+Removed top 30 bits (of 31) from port B of cell fp_dot2.$add$rtl.v:105$156 ($add).
+Removed top 24 bits (of 32) from port B of cell fp_dot2.$ge$rtl.v:110$159 ($ge).
+Removed top 5 bits (of 6) from mux cell fp_dot2.$procmux$325 ($mux).
+Removed top 1 bits (of 32) from mux cell fp_dot2.$procmux$330 ($mux).
+Removed top 39 bits (of 64) from mux cell fp_dot2.$flatten\u_pack.$ternary$rtl.v:181$209 ($mux).
+Removed top 7 bits (of 64) from mux cell fp_dot2.$flatten\u_pack.$ternary$rtl.v:181$207 ($mux).
+Removed top 1 bits (of 8) from mux cell fp_dot2.$flatten\u_a.$ternary$rtl.v:143$167 ($mux).
+Removed top 5 bits (of 6) from wire fp_dot2.$2\top[5:0].
+Removed top 1 bits (of 8) from wire fp_dot2.$flatten\u_a.$ternary$rtl.v:143$167_Y.
+
+4.11. Executing PEEPOPT pass (run peephole optimizers).
+
+4.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_dot2..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+4.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module fp_dot2:
+  creating $macc model for $add$rtl.v:105$156 ($add).
+  creating $macc model for $add$rtl.v:51$120 ($add).
+  creating $macc model for $add$rtl.v:52$123 ($add).
+  creating $macc model for $add$rtl.v:73$138 ($add).
+  creating $macc model for $add$rtl.v:73$139 ($add).
+  creating $macc model for $add$rtl.v:96$147 ($add).
+  creating $macc model for $add$rtl.v:99$152 ($add).
+  creating $macc model for $flatten\u_a.$add$rtl.v:143$168 ($add).
+  creating $macc model for $flatten\u_b.$add$rtl.v:143$168 ($add).
+  creating $macc model for $flatten\u_c.$add$rtl.v:143$168 ($add).
+  creating $macc model for $flatten\u_d.$add$rtl.v:143$168 ($add).
+  creating $macc model for $mul$rtl.v:48$117 ($mul).
+  creating $macc model for $mul$rtl.v:49$118 ($mul).
+  creating $macc model for $neg$rtl.v:67$132 ($neg).
+  creating $macc model for $neg$rtl.v:81$144 ($neg).
+  creating $macc model for $sub$rtl.v:65$131 ($sub).
+  creating $macc model for $sub$rtl.v:98$149 ($sub).
+  creating $macc model for $sub$rtl.v:99$151 ($sub).
+  merging $macc model for $sub$rtl.v:99$151 into $add$rtl.v:99$152.
+  merging $macc model for $add$rtl.v:73$138 into $add$rtl.v:73$139.
+  creating $alu model for $macc $sub$rtl.v:65$131.
+  creating $alu model for $macc $neg$rtl.v:81$144.
+  creating $alu model for $macc $neg$rtl.v:67$132.
+  creating $alu model for $macc $flatten\u_d.$add$rtl.v:143$168.
+  creating $alu model for $macc $flatten\u_c.$add$rtl.v:143$168.
+  creating $alu model for $macc $flatten\u_b.$add$rtl.v:143$168.
+  creating $alu model for $macc $flatten\u_a.$add$rtl.v:143$168.
+  creating $alu model for $macc $add$rtl.v:96$147.
+  creating $alu model for $macc $add$rtl.v:73$139.
+  creating $alu model for $macc $sub$rtl.v:98$149.
+  creating $alu model for $macc $add$rtl.v:52$123.
+  creating $alu model for $macc $add$rtl.v:51$120.
+  creating $alu model for $macc $add$rtl.v:105$156.
+  creating $macc cell for $add$rtl.v:99$152: $auto$alumacc.cc:365:replace_macc$363
+  creating $macc cell for $mul$rtl.v:48$117: $auto$alumacc.cc:365:replace_macc$364
+  creating $macc cell for $mul$rtl.v:49$118: $auto$alumacc.cc:365:replace_macc$365
+  creating $alu model for $ge$rtl.v:110$159 ($ge): new $alu
+  creating $alu model for $lt$rtl.v:97$148 ($lt): new $alu
+  creating $alu cell for $lt$rtl.v:97$148: $auto$alumacc.cc:495:replace_alu$368
+  creating $alu cell for $ge$rtl.v:110$159: $auto$alumacc.cc:495:replace_alu$373
+  creating $alu cell for $add$rtl.v:105$156: $auto$alumacc.cc:495:replace_alu$386
+  creating $alu cell for $add$rtl.v:51$120: $auto$alumacc.cc:495:replace_alu$389
+  creating $alu cell for $add$rtl.v:52$123: $auto$alumacc.cc:495:replace_alu$392
+  creating $alu cell for $sub$rtl.v:98$149: $auto$alumacc.cc:495:replace_alu$395
+  creating $alu cell for $add$rtl.v:73$139: $auto$alumacc.cc:495:replace_alu$398
+  creating $alu cell for $add$rtl.v:96$147: $auto$alumacc.cc:495:replace_alu$401
+  creating $alu cell for $flatten\u_a.$add$rtl.v:143$168: $auto$alumacc.cc:495:replace_alu$404
+  creating $alu cell for $flatten\u_b.$add$rtl.v:143$168: $auto$alumacc.cc:495:replace_alu$407
+  creating $alu cell for $flatten\u_c.$add$rtl.v:143$168: $auto$alumacc.cc:495:replace_alu$410
+  creating $alu cell for $flatten\u_d.$add$rtl.v:143$168: $auto$alumacc.cc:495:replace_alu$413
+  creating $alu cell for $neg$rtl.v:67$132: $auto$alumacc.cc:495:replace_alu$416
+  creating $alu cell for $neg$rtl.v:81$144: $auto$alumacc.cc:495:replace_alu$419
+  creating $alu cell for $sub$rtl.v:65$131: $auto$alumacc.cc:495:replace_alu$422
+  created 15 $alu and 3 $macc cells.
+
+4.14. Executing SHARE pass (SAT-based resource sharing).
+
+4.15. Executing OPT pass (performing simple optimizations).
+
+4.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_dot2.
+<suppressed ~2 debug messages>
+
+4.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_dot2'.
+Removed a total of 0 cells.
+
+4.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp_dot2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+4.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp_dot2.
+    New input vector for $reduce_or cell $auto$opt_dff.cc:254:combine_resets$359: { $auto$rtlil.cc:2779:Not$383 $auto$rtlil.cc:2782:ReduceAnd$379 $eq$rtl.v:109$158_Y \inf1 \is_nan }
+  Optimizing cells in module \fp_dot2.
+Performed a total of 1 changes.
+
+4.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_dot2'.
+Removed a total of 0 cells.
+
+4.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_dot2..
+Removed 3 unused cells and 5 unused wires.
+<suppressed ~5 debug messages>
+
+4.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_dot2.
+
+4.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp_dot2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+4.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp_dot2.
+Performed a total of 0 changes.
+
+4.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_dot2'.
+Removed a total of 0 cells.
+
+4.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_dot2..
+
+4.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_dot2.
+
+4.15.16. Finished OPT passes. (There is nothing left to do.)
+
+4.16. Executing MEMORY pass.
+
+4.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+4.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_dot2..
+
+4.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_dot2..
+
+4.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_dot2..
+
+4.18. Executing OPT pass (performing simple optimizations).
+
+4.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_dot2.
+<suppressed ~7 debug messages>
+
+4.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_dot2'.
+Removed a total of 0 cells.
+
+4.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_dot2..
+Removed 2 unused cells and 5 unused wires.
+<suppressed ~3 debug messages>
+
+4.18.5. Finished fast OPT passes.
+
+4.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4.20. Executing OPT pass (performing simple optimizations).
+
+4.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_dot2.
+
+4.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_dot2'.
+Removed a total of 0 cells.
+
+4.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp_dot2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+4.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $flatten\u_a.$ternary$rtl.v:143$167:
+      Old ports: A=7'1110000, B=7'0000000, Y=$auto$wreduce.cc:514:run$362 [6:0]
+      New ports: A=1'1, B=1'0, Y=$auto$wreduce.cc:514:run$362 [4]
+      New connections: { $auto$wreduce.cc:514:run$362 [6:5] $auto$wreduce.cc:514:run$362 [3:0] } = { $auto$wreduce.cc:514:run$362 [4] $auto$wreduce.cc:514:run$362 [4] 4'0000 }
+    Consolidated identical input bits for $mux cell $flatten\u_align.$ternary$rtl.v:181$182:
+      Old ports: A={ \lo 16'0000000000000000 }, B={ 1'0 \lo 15'000000000000000 }, Y=\u_align.layer[1]
+      New ports: A={ \lo 1'0 }, B={ 1'0 \lo }, Y=\u_align.layer[1] [37:15]
+      New connections: \u_align.layer[1] [14:0] = 15'000000000000000
+    Consolidated identical input bits for $mux cell $flatten\u_pack.$ternary$rtl.v:181$199:
+      Old ports: A={ \mag2 25'0000000000000000000000000 }, B={ 1'0 \mag2 24'000000000000000000000000 }, Y=\u_pack.layer[1]
+      New ports: A={ \mag2 1'0 }, B={ 1'0 \mag2 }, Y=\u_pack.layer[1] [63:24]
+      New connections: \u_pack.layer[1] [23:0] = 24'000000000000000000000000
+    Consolidated identical input bits for $mux cell $procmux$322:
+      Old ports: A={ 5'00000 \mag2 [1] }, B=6'000010, Y=$3\top[5:0]
+      New ports: A={ 1'0 \mag2 [1] }, B=2'10, Y=$3\top[5:0] [1:0]
+      New connections: $3\top[5:0] [5:2] = 4'0000
+  Optimizing cells in module \fp_dot2.
+    New input vector for $reduce_or cell $flatten\u_pack.$reduce_or$rtl.v:182$200: 1'0
+    New input vector for $reduce_or cell $flatten\u_align.$reduce_or$rtl.v:182$183: 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_align.$ternary$rtl.v:181$184:
+      Old ports: A=\u_align.layer[1], B={ 2'00 \u_align.layer[1] [37:3] $flatten\u_align.$reduce_or$rtl.v:182$183_Y }, Y=\u_align.layer[2]
+      New ports: A={ \u_align.layer[1] [37:15] 3'000 }, B={ 2'00 \u_align.layer[1] [37:15] $flatten\u_align.$reduce_or$rtl.v:182$183_Y }, Y={ \u_align.layer[2] [37:13] \u_align.layer[2] [0] }
+      New connections: \u_align.layer[2] [12:1] = 12'000000000000
+    Consolidated identical input bits for $mux cell $flatten\u_pack.$ternary$rtl.v:181$201:
+      Old ports: A=\u_pack.layer[1], B={ 2'00 \u_pack.layer[1] [63:3] $flatten\u_pack.$reduce_or$rtl.v:182$200_Y }, Y=\u_pack.layer[2]
+      New ports: A={ \u_pack.layer[1] [63:24] 3'000 }, B={ 2'00 \u_pack.layer[1] [63:24] $flatten\u_pack.$reduce_or$rtl.v:182$200_Y }, Y={ \u_pack.layer[2] [63:22] \u_pack.layer[2] [0] }
+      New connections: \u_pack.layer[2] [21:1] = 21'000000000000000000000
+    Consolidated identical input bits for $mux cell $procmux$319:
+      Old ports: A=$3\top[5:0], B=6'000011, Y=$4\top[5:0]
+      New ports: A=$3\top[5:0] [1:0], B=2'11, Y=$4\top[5:0] [1:0]
+      New connections: $4\top[5:0] [5:2] = 4'0000
+  Optimizing cells in module \fp_dot2.
+    New input vector for $reduce_or cell $flatten\u_pack.$reduce_or$rtl.v:182$202: \u_pack.layer[2] [0]
+    New input vector for $reduce_or cell $flatten\u_align.$reduce_or$rtl.v:182$185: \u_align.layer[2] [0]
+    Consolidated identical input bits for $mux cell $flatten\u_align.$ternary$rtl.v:181$186:
+      Old ports: A=\u_align.layer[2], B={ 4'0000 \u_align.layer[2] [37:5] $flatten\u_align.$reduce_or$rtl.v:182$185_Y }, Y=\u_align.layer[3]
+      New ports: A={ \u_align.layer[2] [37:13] 4'0000 \u_align.layer[2] [0] }, B={ 4'0000 \u_align.layer[2] [37:13] $flatten\u_align.$reduce_or$rtl.v:182$185_Y }, Y={ \u_align.layer[3] [37:9] \u_align.layer[3] [0] }
+      New connections: \u_align.layer[3] [8:1] = 8'00000000
+    Consolidated identical input bits for $mux cell $flatten\u_pack.$ternary$rtl.v:181$203:
+      Old ports: A=\u_pack.layer[2], B={ 4'0000 \u_pack.layer[2] [63:5] $flatten\u_pack.$reduce_or$rtl.v:182$202_Y }, Y=\u_pack.layer[3]
+      New ports: A={ \u_pack.layer[2] [63:22] 4'0000 \u_pack.layer[2] [0] }, B={ 4'0000 \u_pack.layer[2] [63:22] $flatten\u_pack.$reduce_or$rtl.v:182$202_Y }, Y={ \u_pack.layer[3] [63:18] \u_pack.layer[3] [0] }
+      New connections: \u_pack.layer[3] [17:1] = 17'00000000000000000
+    Consolidated identical input bits for $mux cell $procmux$316:
+      Old ports: A=$4\top[5:0], B=6'000100, Y=$5\top[5:0]
+      New ports: A={ 1'0 $4\top[5:0] [1:0] }, B=3'100, Y=$5\top[5:0] [2:0]
+      New connections: $5\top[5:0] [5:3] = 3'000
+  Optimizing cells in module \fp_dot2.
+    New input vector for $reduce_or cell $flatten\u_pack.$reduce_or$rtl.v:182$204: \u_pack.layer[3] [0]
+    New input vector for $reduce_or cell $flatten\u_align.$reduce_or$rtl.v:182$187: \u_align.layer[3] [0]
+    Consolidated identical input bits for $mux cell $flatten\u_pack.$ternary$rtl.v:181$205:
+      Old ports: A=\u_pack.layer[3], B={ 8'00000000 \u_pack.layer[3] [63:9] $flatten\u_pack.$reduce_or$rtl.v:182$204_Y }, Y=\u_pack.layer[4]
+      New ports: A={ \u_pack.layer[3] [63:18] 8'00000000 \u_pack.layer[3] [0] }, B={ 8'00000000 \u_pack.layer[3] [63:18] $flatten\u_pack.$reduce_or$rtl.v:182$204_Y }, Y={ \u_pack.layer[4] [63:10] \u_pack.layer[4] [0] }
+      New connections: \u_pack.layer[4] [9:1] = 9'000000000
+    Consolidated identical input bits for $mux cell $procmux$313:
+      Old ports: A=$5\top[5:0], B=6'000101, Y=$6\top[5:0]
+      New ports: A=$5\top[5:0] [2:0], B=3'101, Y=$6\top[5:0] [2:0]
+      New connections: $6\top[5:0] [5:3] = 3'000
+  Optimizing cells in module \fp_dot2.
+    New input vector for $reduce_or cell $flatten\u_pack.$reduce_or$rtl.v:182$206: { \u_pack.layer[4] [16:10] \u_pack.layer[4] [0] }
+    Consolidated identical input bits for $mux cell $procmux$310:
+      Old ports: A=$6\top[5:0], B=6'000110, Y=$7\top[5:0]
+      New ports: A=$6\top[5:0] [2:0], B=3'110, Y=$7\top[5:0] [2:0]
+      New connections: $7\top[5:0] [5:3] = 3'000
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$307:
+      Old ports: A=$7\top[5:0], B=6'000111, Y=$8\top[5:0]
+      New ports: A=$7\top[5:0] [2:0], B=3'111, Y=$8\top[5:0] [2:0]
+      New connections: $8\top[5:0] [5:3] = 3'000
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$304:
+      Old ports: A=$8\top[5:0], B=6'001000, Y=$9\top[5:0]
+      New ports: A={ 1'0 $8\top[5:0] [2:0] }, B=4'1000, Y=$9\top[5:0] [3:0]
+      New connections: $9\top[5:0] [5:4] = 2'00
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$301:
+      Old ports: A=$9\top[5:0], B=6'001001, Y=$10\top[5:0]
+      New ports: A=$9\top[5:0] [3:0], B=4'1001, Y=$10\top[5:0] [3:0]
+      New connections: $10\top[5:0] [5:4] = 2'00
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$298:
+      Old ports: A=$10\top[5:0], B=6'001010, Y=$11\top[5:0]
+      New ports: A=$10\top[5:0] [3:0], B=4'1010, Y=$11\top[5:0] [3:0]
+      New connections: $11\top[5:0] [5:4] = 2'00
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$295:
+      Old ports: A=$11\top[5:0], B=6'001011, Y=$12\top[5:0]
+      New ports: A=$11\top[5:0] [3:0], B=4'1011, Y=$12\top[5:0] [3:0]
+      New connections: $12\top[5:0] [5:4] = 2'00
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$292:
+      Old ports: A=$12\top[5:0], B=6'001100, Y=$13\top[5:0]
+      New ports: A=$12\top[5:0] [3:0], B=4'1100, Y=$13\top[5:0] [3:0]
+      New connections: $13\top[5:0] [5:4] = 2'00
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$289:
+      Old ports: A=$13\top[5:0], B=6'001101, Y=$14\top[5:0]
+      New ports: A=$13\top[5:0] [3:0], B=4'1101, Y=$14\top[5:0] [3:0]
+      New connections: $14\top[5:0] [5:4] = 2'00
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$286:
+      Old ports: A=$14\top[5:0], B=6'001110, Y=$15\top[5:0]
+      New ports: A=$14\top[5:0] [3:0], B=4'1110, Y=$15\top[5:0] [3:0]
+      New connections: $15\top[5:0] [5:4] = 2'00
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$283:
+      Old ports: A=$15\top[5:0], B=6'001111, Y=$16\top[5:0]
+      New ports: A=$15\top[5:0] [3:0], B=4'1111, Y=$16\top[5:0] [3:0]
+      New connections: $16\top[5:0] [5:4] = 2'00
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$280:
+      Old ports: A=$16\top[5:0], B=6'010000, Y=$17\top[5:0]
+      New ports: A={ 1'0 $16\top[5:0] [3:0] }, B=5'10000, Y=$17\top[5:0] [4:0]
+      New connections: $17\top[5:0] [5] = 1'0
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$277:
+      Old ports: A=$17\top[5:0], B=6'010001, Y=$18\top[5:0]
+      New ports: A=$17\top[5:0] [4:0], B=5'10001, Y=$18\top[5:0] [4:0]
+      New connections: $18\top[5:0] [5] = 1'0
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$274:
+      Old ports: A=$18\top[5:0], B=6'010010, Y=$19\top[5:0]
+      New ports: A=$18\top[5:0] [4:0], B=5'10010, Y=$19\top[5:0] [4:0]
+      New connections: $19\top[5:0] [5] = 1'0
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$271:
+      Old ports: A=$19\top[5:0], B=6'010011, Y=$20\top[5:0]
+      New ports: A=$19\top[5:0] [4:0], B=5'10011, Y=$20\top[5:0] [4:0]
+      New connections: $20\top[5:0] [5] = 1'0
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$268:
+      Old ports: A=$20\top[5:0], B=6'010100, Y=$21\top[5:0]
+      New ports: A=$20\top[5:0] [4:0], B=5'10100, Y=$21\top[5:0] [4:0]
+      New connections: $21\top[5:0] [5] = 1'0
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$265:
+      Old ports: A=$21\top[5:0], B=6'010101, Y=$22\top[5:0]
+      New ports: A=$21\top[5:0] [4:0], B=5'10101, Y=$22\top[5:0] [4:0]
+      New connections: $22\top[5:0] [5] = 1'0
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$262:
+      Old ports: A=$22\top[5:0], B=6'010110, Y=$23\top[5:0]
+      New ports: A=$22\top[5:0] [4:0], B=5'10110, Y=$23\top[5:0] [4:0]
+      New connections: $23\top[5:0] [5] = 1'0
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$259:
+      Old ports: A=$23\top[5:0], B=6'010111, Y=$24\top[5:0]
+      New ports: A=$23\top[5:0] [4:0], B=5'10111, Y=$24\top[5:0] [4:0]
+      New connections: $24\top[5:0] [5] = 1'0
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$256:
+      Old ports: A=$24\top[5:0], B=6'011000, Y=$25\top[5:0]
+      New ports: A=$24\top[5:0] [4:0], B=5'11000, Y=$25\top[5:0] [4:0]
+      New connections: $25\top[5:0] [5] = 1'0
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$253:
+      Old ports: A=$25\top[5:0], B=6'011001, Y=$26\top[5:0]
+      New ports: A=$25\top[5:0] [4:0], B=5'11001, Y=$26\top[5:0] [4:0]
+      New connections: $26\top[5:0] [5] = 1'0
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$250:
+      Old ports: A=$26\top[5:0], B=6'011010, Y=$27\top[5:0]
+      New ports: A=$26\top[5:0] [4:0], B=5'11010, Y=$27\top[5:0] [4:0]
+      New connections: $27\top[5:0] [5] = 1'0
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$247:
+      Old ports: A=$27\top[5:0], B=6'011011, Y=$28\top[5:0]
+      New ports: A=$27\top[5:0] [4:0], B=5'11011, Y=$28\top[5:0] [4:0]
+      New connections: $28\top[5:0] [5] = 1'0
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$244:
+      Old ports: A=$28\top[5:0], B=6'011100, Y=$29\top[5:0]
+      New ports: A=$28\top[5:0] [4:0], B=5'11100, Y=$29\top[5:0] [4:0]
+      New connections: $29\top[5:0] [5] = 1'0
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$241:
+      Old ports: A=$29\top[5:0], B=6'011101, Y=$30\top[5:0]
+      New ports: A=$29\top[5:0] [4:0], B=5'11101, Y=$30\top[5:0] [4:0]
+      New connections: $30\top[5:0] [5] = 1'0
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$238:
+      Old ports: A=$30\top[5:0], B=6'011110, Y=$31\top[5:0]
+      New ports: A=$30\top[5:0] [4:0], B=5'11110, Y=$31\top[5:0] [4:0]
+      New connections: $31\top[5:0] [5] = 1'0
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $procmux$235:
+      Old ports: A=$31\top[5:0], B=6'011111, Y=$32\top[5:0]
+      New ports: A=$31\top[5:0] [4:0], B=5'11111, Y=$32\top[5:0] [4:0]
+      New connections: $32\top[5:0] [5] = 1'0
+  Optimizing cells in module \fp_dot2.
+Performed a total of 45 changes.
+
+4.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_dot2'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+4.20.6. Executing OPT_SHARE pass.
+
+4.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_dot2..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+4.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_dot2.
+<suppressed ~10 debug messages>
+
+4.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp_dot2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~35 debug messages>
+
+4.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp_dot2.
+    Consolidated identical input bits for $mux cell $flatten\u_align.$ternary$rtl.v:181$184:
+      Old ports: A={ \u_align.layer[1] [37:15] 3'000 }, B={ 2'00 \u_align.layer[1] [37:15] $flatten\u_align.$reduce_or$rtl.v:182$183_Y }, Y={ \u_align.layer[2] [37:13] \u_align.layer[2] [0] }
+      New ports: A={ \u_align.layer[1] [37:15] 2'00 }, B={ 2'00 \u_align.layer[1] [37:15] }, Y=\u_align.layer[2] [37:13]
+      New connections: \u_align.layer[2] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_align.$ternary$rtl.v:181$186:
+      Old ports: A={ \u_align.layer[2] [37:13] 4'0000 \u_align.layer[2] [0] }, B={ 4'0000 \u_align.layer[2] [37:13] $flatten\u_align.$reduce_or$rtl.v:182$185_Y }, Y={ \u_align.layer[3] [37:9] \u_align.layer[3] [0] }
+      New ports: A={ \u_align.layer[2] [37:13] 4'0000 }, B={ 4'0000 \u_align.layer[2] [37:13] }, Y=\u_align.layer[3] [37:9]
+      New connections: \u_align.layer[3] [0] = \u_align.layer[2] [0]
+    Consolidated identical input bits for $mux cell $flatten\u_align.$ternary$rtl.v:181$188:
+      Old ports: A={ \u_align.layer[3] [37:9] 8'00000000 \u_align.layer[3] [0] }, B={ 8'00000000 \u_align.layer[3] [37:9] $flatten\u_align.$reduce_or$rtl.v:182$187_Y }, Y=\u_align.layer[4]
+      New ports: A={ \u_align.layer[3] [37:9] 8'00000000 }, B={ 8'00000000 \u_align.layer[3] [37:9] }, Y=\u_align.layer[4] [37:1]
+      New connections: \u_align.layer[4] [0] = \u_align.layer[3] [0]
+    Consolidated identical input bits for $mux cell $flatten\u_pack.$ternary$rtl.v:181$201:
+      Old ports: A={ \u_pack.layer[1] [63:24] 3'000 }, B={ 2'00 \u_pack.layer[1] [63:24] $flatten\u_align.$reduce_or$rtl.v:182$183_Y }, Y={ \u_pack.layer[2] [63:22] \u_pack.layer[2] [0] }
+      New ports: A={ \u_pack.layer[1] [63:24] 2'00 }, B={ 2'00 \u_pack.layer[1] [63:24] }, Y=\u_pack.layer[2] [63:22]
+      New connections: \u_pack.layer[2] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_pack.$ternary$rtl.v:181$203:
+      Old ports: A={ \u_pack.layer[2] [63:22] 4'0000 \u_pack.layer[2] [0] }, B={ 4'0000 \u_pack.layer[2] [63:22] $flatten\u_pack.$reduce_or$rtl.v:182$202_Y }, Y={ \u_pack.layer[3] [63:18] \u_pack.layer[3] [0] }
+      New ports: A={ \u_pack.layer[2] [63:22] 4'0000 }, B={ 4'0000 \u_pack.layer[2] [63:22] }, Y=\u_pack.layer[3] [63:18]
+      New connections: \u_pack.layer[3] [0] = \u_pack.layer[2] [0]
+    Consolidated identical input bits for $mux cell $flatten\u_pack.$ternary$rtl.v:181$205:
+      Old ports: A={ \u_pack.layer[3] [63:18] 8'00000000 \u_pack.layer[3] [0] }, B={ 8'00000000 \u_pack.layer[3] [63:18] $flatten\u_pack.$reduce_or$rtl.v:182$204_Y }, Y={ \u_pack.layer[4] [63:10] \u_pack.layer[4] [0] }
+      New ports: A={ \u_pack.layer[3] [63:18] 8'00000000 }, B={ 8'00000000 \u_pack.layer[3] [63:18] }, Y=\u_pack.layer[4] [63:10]
+      New connections: \u_pack.layer[4] [0] = \u_pack.layer[3] [0]
+  Optimizing cells in module \fp_dot2.
+    New input vector for $reduce_or cell $flatten\u_pack.$reduce_or$rtl.v:182$206: \u_pack.layer[4] [16:10]
+    New input vector for $reduce_or cell $flatten\u_align.$reduce_or$rtl.v:182$189: \u_align.layer[4] [16:1]
+  Optimizing cells in module \fp_dot2.
+Performed a total of 8 changes.
+
+4.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_dot2'.
+Removed a total of 0 cells.
+
+4.20.14. Executing OPT_SHARE pass.
+
+4.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_dot2..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+4.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_dot2.
+
+4.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp_dot2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~35 debug messages>
+
+4.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp_dot2.
+Performed a total of 0 changes.
+
+4.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_dot2'.
+Removed a total of 0 cells.
+
+4.20.22. Executing OPT_SHARE pass.
+
+4.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_dot2..
+
+4.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_dot2.
+
+4.20.26. Finished OPT passes. (There is nothing left to do.)
+
+4.21. Executing TECHMAP pass (map to technology primitives).
+
+4.21.1. Executing Verilog-2005 frontend: /tmp/eda/usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/tmp/eda/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+4.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper maccmap for cells of type $macc_v2.
+  add { \u_c.hidden \u_c.frac } * { \u_d.hidden \u_d.frac } (11x11 bits, unsigned)
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using template $paramod$4ccbe221165818e15f326ddee3d1183c7924e12f\_90_alu for cells of type $alu.
+Using template $paramod$9befa12646ab1d64090f7cfa4f3c72972b2004e7\_90_alu for cells of type $alu.
+Using template $paramod$c295aaf5fba714c9a0412e67725f6f94a9633fdb\_90_alu for cells of type $alu.
+Using template $paramod$8146d899213bad45bd11aa32cc68c0639193cc04\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$0fea2e815986a30dc8fd13d2ede0558b7d956206\_90_alu for cells of type $alu.
+Using template $paramod$f31f04e77f067a6da635d02c4a81c0a799bf18a4\_90_alu for cells of type $alu.
+Using template $paramod$0bf21d6ba6357507623b189abbc1d6f284d75c81\_90_alu for cells of type $alu.
+  add { \u_a.hidden \u_a.frac } * { \u_b.hidden \u_b.frac } (11x11 bits, unsigned)
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod$788c3d57e5abb3a3f89aea6d4acd665be37f4e9b\_90_alu for cells of type $alu.
+Using template $paramod$2ab0ff81670440372478bad90d3da37d43208ad1\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$8045f2881226ae434b154710c783ad25023f386c\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+  add \pos (10 bits, unsigned)
+  add 10'1101011101 (10 bits, unsigned)
+Using template $paramod$484d51534650924b7ed4c69e46eed3a56904771f\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010110 for cells of type $fa.
+Using template $paramod$e161c1674351796cd6dd381e70ff05458bfe7755\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001010 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000101000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100111 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011111 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010110 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2786 debug messages>
+
+4.22. Executing OPT pass (performing simple optimizations).
+
+4.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_dot2.
+<suppressed ~2416 debug messages>
+
+4.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_dot2'.
+<suppressed ~255 debug messages>
+Removed a total of 85 cells.
+
+4.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_dot2..
+Removed 267 unused cells and 1070 unused wires.
+<suppressed ~268 debug messages>
+
+4.22.5. Finished fast OPT passes.
+
+4.23. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `fp_dot2'. Setting top module to fp_dot2.
+
+4.23.1. Analyzing design hierarchy..
+Top module:  \fp_dot2
+
+4.23.2. Analyzing design hierarchy..
+Top module:  \fp_dot2
+Removed 0 unused modules.
+
+4.24. Printing statistics.
+
+=== fp_dot2 ===
+
+   Number of wires:                846
+   Number of wire bits:           6361
+   Number of public wires:         153
+   Number of public wire bits:    2105
+   Number of ports:                 10
+   Number of port bits:            101
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3622
+     $_AND_                       1190
+     $_MUX_                        951
+     $_NOT_                         88
+     $_OR_                         617
+     $_SDFF_PN0_                     1
+     $_SDFF_PP0_                    23
+     $_SDFF_PP1_                     9
+     $_XOR_                        735
+     $scopeinfo                      8
+
+4.25. Executing CHECK pass (checking for obvious problems).
+Checking module fp_dot2...
+Found and reported 0 problems.
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module fp_dot2...
+Found and reported 0 problems.
+{
+   "creator": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\fp_dot2": {
+         "num_wires":         846,
+         "num_wire_bits":     6361,
+         "num_pub_wires":     153,
+         "num_pub_wire_bits": 2105,
+         "num_ports":         10,
+         "num_port_bits":     101,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         3614,
+         "num_cells_by_type": {
+            "$_AND_": 1190,
+            "$_MUX_": 951,
+            "$_NOT_": 88,
+            "$_OR_": 617,
+            "$_SDFF_PN0_": 1,
+            "$_SDFF_PP0_": 23,
+            "$_SDFF_PP1_": 9,
+            "$_XOR_": 735
+         }
+      }
+   },
+      "design": {
+         "num_wires":         846,
+         "num_wire_bits":     6361,
+         "num_pub_wires":     153,
+         "num_pub_wire_bits": 2105,
+         "num_ports":         10,
+         "num_port_bits":     101,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         3614,
+         "num_cells_by_type": {
+            "$_AND_": 1190,
+            "$_MUX_": 951,
+            "$_NOT_": 88,
+            "$_OR_": 617,
+            "$_SDFF_PN0_": 1,
+            "$_SDFF_PP0_": 23,
+            "$_SDFF_PP1_": 9,
+            "$_XOR_": 735
+         }
+      }
+}
+
+6. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell DFF_X1 (noninv, pins=4, area=4.52) is a direct match for cell type $_DFF_P_.
+  cell DFFR_X1 (noninv, pins=5, area=5.32) is a direct match for cell type $_DFF_PN0_.
+  cell DFFS_X1 (noninv, pins=5, area=5.32) is a direct match for cell type $_DFF_PN1_.
+  cell DFFRS_X1 (noninv, pins=6, area=6.38) is a direct match for cell type $_DFFSR_PNN_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \DFF_X1 _DFF_P_ (.CK( C), .D( D), .Q( Q), .QN(~Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \DFFR_X1 _DFF_PN0_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN( R));
+    \DFFS_X1 _DFF_PN1_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .SN( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    unmapped dff cell: $_DFFE_PP_
+    unmapped dff cell: $_DFFSR_NNN_
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \DFFRS_X1 _DFFSR_PNN_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN( R), .SN( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+6.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+<suppressed ~8 debug messages>
+Mapping DFF cells in module `\fp_dot2':
+  mapped 33 $_DFF_P_ cells to \DFF_X1 cells.
+
+7. Executing ABC pass (technology mapping using ABC).
+
+7.1. Extracting gate netlist of module `\fp_dot2' to `<abc-temp-dir>/input.blif'..
+Extracted 3614 gates and 3683 wires to a netlist network with 67 inputs and 33 outputs.
+
+7.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /workspace/fp_dot2/build/synth/abc_s1_pre0_extra0/tech.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.33 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "ANTENNA_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFRS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFRS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFR_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFR_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFF_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFF_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLH_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLH_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLL_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLL_X2".
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "TAPCELL_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X32" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "LOGIC0_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "LOGIC1_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFRS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFRS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFR_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFR_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFF_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFF_X2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X16".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "TLAT_X1".
+ABC: Library "NangateOpenCellLibrary" from "/workspace/fp_dot2/build/synth/abc_s1_pre0_extra0/tech.lib" has 90 cells (35 skipped: 21 seq; 6 tri-state; 8 no func; 10 dont_use).  Time =     0.42 sec
+ABC: Memory =   11.38 MB. Time =     0.42 sec
+ABC: Warning: Detected 2 multi-output gates (for example, "FA_X1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.1.2. Re-integrating ABC results.
+ABC RESULTS:           AND2_X1 cells:      115
+ABC RESULTS:           AND3_X1 cells:       66
+ABC RESULTS:           AND4_X1 cells:       11
+ABC RESULTS:         AOI211_X1 cells:       34
+ABC RESULTS:          AOI21_X1 cells:      240
+ABC RESULTS:         AOI221_X1 cells:        4
+ABC RESULTS:         AOI222_X1 cells:       11
+ABC RESULTS:          AOI22_X1 cells:       37
+ABC RESULTS:            INV_X1 cells:      166
+ABC RESULTS:           MUX2_X1 cells:      301
+ABC RESULTS:          NAND2_X1 cells:      389
+ABC RESULTS:          NAND3_X1 cells:      107
+ABC RESULTS:          NAND4_X1 cells:       33
+ABC RESULTS:           NOR2_X1 cells:      328
+ABC RESULTS:           NOR3_X1 cells:       56
+ABC RESULTS:           NOR4_X1 cells:       30
+ABC RESULTS:         OAI211_X1 cells:       29
+ABC RESULTS:          OAI21_X1 cells:      170
+ABC RESULTS:         OAI221_X1 cells:        3
+ABC RESULTS:          OAI22_X1 cells:       20
+ABC RESULTS:          OAI33_X1 cells:        9
+ABC RESULTS:            OR2_X1 cells:      104
+ABC RESULTS:            OR3_X1 cells:       22
+ABC RESULTS:            OR4_X1 cells:       15
+ABC RESULTS:          XNOR2_X1 cells:      320
+ABC RESULTS:           XOR2_X1 cells:      245
+ABC RESULTS:        internal signals:     3583
+ABC RESULTS:           input signals:       67
+ABC RESULTS:          output signals:       33
+Removing temp directory.
+Removed 0 unused cells and 906 unused wires.
+
+8. Executing Liberty frontend: tech.lib
+Imported 135 cell types from liberty file.
+
+9. Executing CHECK pass (checking for obvious problems).
+Checking module fp_dot2...
+Found and reported 0 problems.
+
+10. Printing statistics.
+
+=== fp_dot2 ===
+
+   Number of wires:               2938
+   Number of wire bits:           3963
+   Number of public wires:          40
+   Number of public wire bits:    1065
+   Number of ports:                 10
+   Number of port bits:            101
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2898
+     AND2_X1                       115
+     AND3_X1                        66
+     AND4_X1                        11
+     AOI211_X1                      34
+     AOI21_X1                      240
+     AOI221_X1                       4
+     AOI222_X1                      11
+     AOI22_X1                       37
+     DFF_X1                         33
+     INV_X1                        166
+     MUX2_X1                       301
+     NAND2_X1                      389
+     NAND3_X1                      107
+     NAND4_X1                       33
+     NOR2_X1                       328
+     NOR3_X1                        56
+     NOR4_X1                        30
+     OAI211_X1                      29
+     OAI21_X1                      170
+     OAI221_X1                       3
+     OAI22_X1                       20
+     OAI33_X1                        9
+     OR2_X1                        104
+     OR3_X1                         22
+     OR4_X1                         15
+     XNOR2_X1                      320
+     XOR2_X1                       245
+
+   Chip area for module '\fp_dot2': 3567.858000
+     of which used for sequential elements: 149.226000 (4.18%)
+
+{
+   "creator": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+   "invocation": "stat -liberty tech.lib -json ",
+   "modules": {
+      "\\fp_dot2": {
+         "num_wires":         2938,
+         "num_wire_bits":     3963,
+         "num_pub_wires":     40,
+         "num_pub_wire_bits": 1065,
+         "num_ports":         10,
+         "num_port_bits":     101,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2898,
+         "area":              3567.858000,
+         "num_cells_by_type": {
+            "AND2_X1": 115,
+            "AND3_X1": 66,
+            "AND4_X1": 11,
+            "AOI211_X1": 34,
+            "AOI21_X1": 240,
+            "AOI221_X1": 4,
+            "AOI222_X1": 11,
+            "AOI22_X1": 37,
+            "DFF_X1": 33,
+            "INV_X1": 166,
+            "MUX2_X1": 301,
+            "NAND2_X1": 389,
+            "NAND3_X1": 107,
+            "NAND4_X1": 33,
+            "NOR2_X1": 328,
+            "NOR3_X1": 56,
+            "NOR4_X1": 30,
+            "OAI211_X1": 29,
+            "OAI21_X1": 170,
+            "OAI221_X1": 3,
+            "OAI22_X1": 20,
+            "OAI33_X1": 9,
+            "OR2_X1": 104,
+            "OR3_X1": 22,
+            "OR4_X1": 15,
+            "XNOR2_X1": 320,
+            "XOR2_X1": 245
+         }
+      }
+   },
+      "design": {
+         "num_wires":         2938,
+         "num_wire_bits":     3963,
+         "num_pub_wires":     40,
+         "num_pub_wire_bits": 1065,
+         "num_ports":         10,
+         "num_port_bits":     101,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2898,
+         "area":              3567.858000,
+         "num_cells_by_type": {
+            "AND2_X1": 115,
+            "AND3_X1": 66,
+            "AND4_X1": 11,
+            "AOI211_X1": 34,
+            "AOI21_X1": 240,
+            "AOI221_X1": 4,
+            "AOI222_X1": 11,
+            "AOI22_X1": 37,
+            "DFF_X1": 33,
+            "INV_X1": 166,
+            "MUX2_X1": 301,
+            "NAND2_X1": 389,
+            "NAND3_X1": 107,
+            "NAND4_X1": 33,
+            "NOR2_X1": 328,
+            "NOR3_X1": 56,
+            "NOR4_X1": 30,
+            "OAI211_X1": 29,
+            "OAI21_X1": 170,
+            "OAI221_X1": 3,
+            "OAI22_X1": 20,
+            "OAI33_X1": 9,
+            "OR2_X1": 104,
+            "OR3_X1": 22,
+            "OR4_X1": 15,
+            "XNOR2_X1": 320,
+            "XOR2_X1": 245
+         }
+      }
+}
+
+Removed 0 unused cells and 30 unused wires.
+
+11. Executing SETUNDEF pass (replace undef values with defined constants).
+
+12. Executing Verilog backend.
+
+12.1. Executing BMUXMAP pass.
+
+12.2. Executing DEMUXMAP pass.
+Dumping module `\fp_dot2'.
+
+End of script. Logfile hash: 9b93361a20, CPU: user 3.58s system 0.34s, MEM: 37.66 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 61% 1x abc (5 sec), 7% 25x opt_clean (0 sec), ...

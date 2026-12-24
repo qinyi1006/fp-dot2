@@ -1,0 +1,224 @@
+
+-- Running command `read_verilog -sv rtl/fp_dot2.v tb/jam_proof.sv; chparam -set W 54 -set D 10 -set O 25 jam_proof; prep -top jam_proof -flatten; sat -verify -prove mismatch 0 -show-inputs' --
+
+1. Executing Verilog-2005 frontend: rtl/fp_dot2.v
+Parsing SystemVerilog input from `rtl/fp_dot2.v' to AST representation.
+Generating RTLIL representation for module `\fp_dot2'.
+Generating RTLIL representation for module `\dot2_cut'.
+Generating RTLIL representation for module `\dot2_decode'.
+Generating RTLIL representation for module `\dot2_shr_jam'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: tb/jam_proof.sv
+Parsing SystemVerilog input from `tb/jam_proof.sv' to AST representation.
+Generating RTLIL representation for module `\jam_proof'.
+Successfully finished Verilog frontend.
+Parameter \W = 54
+Parameter \D = 10
+Parameter \O = 25
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\jam_proof'.
+Parameter \W = 54
+Parameter \D = 10
+Parameter \O = 25
+Generating RTLIL representation for module `$paramod$2bd27339837f93de7272ca0634caf277013da586\jam_proof'.
+
+4. Executing PREP pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \jam_proof
+Used module:     \dot2_shr_jam
+Parameter 1 (\WIDTH) = 54
+Parameter 2 (\SW) = 10
+Parameter 3 (\OUT) = 25
+
+4.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\dot2_shr_jam'.
+Parameter 1 (\WIDTH) = 54
+Parameter 2 (\SW) = 10
+Parameter 3 (\OUT) = 25
+Generating RTLIL representation for module `$paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam'.
+
+4.1.3. Analyzing design hierarchy..
+Top module:  \jam_proof
+Used module:     $paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam
+
+4.1.4. Analyzing design hierarchy..
+Top module:  \jam_proof
+Used module:     $paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam
+Removing unused module `\dot2_shr_jam'.
+Removing unused module `\dot2_decode'.
+Removing unused module `\dot2_cut'.
+Removing unused module `\fp_dot2'.
+Removed 4 unused modules.
+Mapping positional arguments of cell jam_proof.dut ($paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam).
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 7 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam.$proc$rtl/fp_dot2.v:0$111'.
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam.\layer[0]' from process `$paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam.$proc$rtl/fp_dot2.v:0$111'.
+No latch inferred for signal `$paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam.\layer[1]' from process `$paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam.$proc$rtl/fp_dot2.v:0$111'.
+No latch inferred for signal `$paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam.\layer[2]' from process `$paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam.$proc$rtl/fp_dot2.v:0$111'.
+No latch inferred for signal `$paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam.\layer[3]' from process `$paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam.$proc$rtl/fp_dot2.v:0$111'.
+No latch inferred for signal `$paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam.\layer[4]' from process `$paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam.$proc$rtl/fp_dot2.v:0$111'.
+No latch inferred for signal `$paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam.\layer[5]' from process `$paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam.$proc$rtl/fp_dot2.v:0$111'.
+No latch inferred for signal `$paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam.\layer[6]' from process `$paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam.$proc$rtl/fp_dot2.v:0$111'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam.$proc$rtl/fp_dot2.v:0$111'.
+Cleaned up 0 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam.
+Optimizing module jam_proof.
+
+4.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$cbe2dfeecce6f8ef018d77fc6b66f19369a6e109\dot2_shr_jam.
+<suppressed ~1 debug messages>
+
+4.4. Executing FUTURE pass.
+
+4.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module jam_proof.
+
+4.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \jam_proof..
+Removed 0 unused cells and 18 unused wires.
+<suppressed ~1 debug messages>
+
+4.7. Executing CHECK pass (checking for obvious problems).
+Checking module jam_proof...
+Found and reported 0 problems.
+
+4.8. Executing OPT pass (performing simple optimizations).
+
+4.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module jam_proof.
+
+4.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\jam_proof'.
+Removed a total of 0 cells.
+
+4.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \jam_proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+4.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \jam_proof.
+Performed a total of 0 changes.
+
+4.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\jam_proof'.
+Removed a total of 0 cells.
+
+4.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \jam_proof..
+
+4.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module jam_proof.
+
+4.8.8. Finished OPT passes. (There is nothing left to do.)
+
+4.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 29 bits (of 54) from mux cell jam_proof.$flatten\dut.$ternary$rtl/fp_dot2.v:181$123 ($mux).
+
+4.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \jam_proof..
+
+4.11. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.12. Executing OPT pass (performing simple optimizations).
+
+4.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module jam_proof.
+
+4.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\jam_proof'.
+Removed a total of 0 cells.
+
+4.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \jam_proof..
+
+4.12.4. Finished fast OPT passes.
+
+4.13. Printing statistics.
+
+=== jam_proof ===
+
+   Number of wires:                 26
+   Number of wire bits:            699
+   Number of public wires:          17
+   Number of public wire bits:     637
+   Number of ports:                  3
+   Number of port bits:             65
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 21
+     $mux                            7
+     $ne                             2
+     $or                             1
+     $reduce_or                      8
+     $scopeinfo                      1
+     $shl                            1
+     $shr                            1
+
+4.14. Executing CHECK pass (checking for obvious problems).
+Checking module jam_proof...
+Found and reported 0 problems.
+
+5. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 21 cells to SAT database.
+Import proof-constraint: \mismatch = 1'0
+Final proof equation: \mismatch = 1'0
+Import show expression: \distance
+Import show expression: \x
+
+Solving problem with 5016 variables and 14162 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: a4b4461e55, CPU: user 1.44s system 0.06s, MEM: 16.20 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 84% 1x sat (1 sec), 5% 3x read_verilog (0 sec), ...

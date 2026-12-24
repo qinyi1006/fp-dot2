@@ -1,0 +1,5 @@
+PASS SV 524-bit reference checked=2054058
+- tb/sv_oracle.sv:96: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01
+- Verilator: $finish at 0s; walltime 27.690 s; speed 0.000 s/s
+- Verilator: cpu 18.628 s on 1 threads; alloced 16 MB
